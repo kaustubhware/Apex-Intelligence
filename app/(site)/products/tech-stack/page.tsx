@@ -9,10 +9,10 @@ import { techPrinciples, techStack } from '@/lib/work';
 export const metadata: Metadata = {
   title: 'Tech Stack — What We Build With',
   description:
-    'The frontend, backend, data, ML, cloud and integration tools Apex Intelligence uses, and the reasoning behind each choice.',
+    'The frontend, backend, data, ML, cloud and integration tools Skyvolt uses, and the reasoning behind each choice.',
   alternates: { canonical: '/products/tech-stack' },
   openGraph: {
-    title: 'Tech Stack | Apex Intelligence',
+    title: 'Tech Stack | Skyvolt',
     description: 'What we build with, and why we picked each piece.',
     url: '/products/tech-stack',
   },

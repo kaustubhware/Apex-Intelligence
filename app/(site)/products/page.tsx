@@ -8,12 +8,12 @@ import { tech } from '@/lib/home';
 export const metadata: Metadata = {
   title: 'Our Work — Case Studies & Tech Stack',
   description:
-    'Case studies and the technology stack behind Apex Intelligence projects across retail, construction, healthcare and manufacturing.',
+    'Case studies and the technology stack behind Skyvolt projects across retail, construction, healthcare and manufacturing.',
   alternates: { canonical: '/products' },
   openGraph: {
-    title: 'Our Work — Case Studies & Tech Stack | Apex Intelligence',
+    title: 'Our Work — Case Studies & Tech Stack | Skyvolt',
     description:
-      'Case studies and the technology stack behind Apex Intelligence projects across retail, construction, healthcare and manufacturing.',
+      'Case studies and the technology stack behind Skyvolt projects across retail, construction, healthcare and manufacturing.',
     url: '/products',
   },
 };

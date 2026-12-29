@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     'Six projects across retail, e-commerce, construction, manufacturing, hospitality and healthcare — the problem, the approach and what changed.',
   alternates: { canonical: '/products/case-studies' },
   openGraph: {
-    title: 'Case Studies | Apex Intelligence',
+    title: 'Case Studies | Skyvolt',
     description:
       'Six projects across retail, e-commerce, construction, manufacturing, hospitality and healthcare.',
     url: '/products/case-studies',

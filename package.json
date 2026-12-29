@@ -1,7 +1,7 @@
 {
-  "name": "apex-intelligence",
+  "name": "skyvolt",
   "version": "3.0.0",
-  "description": "Apex Intelligence — web, ERP, ML, analytics and cloud development studio in Nashik, India.",
+  "description": "Skyvolt — web, ERP, ML, analytics and cloud development studio in Nashik, India.",
   "private": true,
   "engines": {
     "node": ">=18.17.0"

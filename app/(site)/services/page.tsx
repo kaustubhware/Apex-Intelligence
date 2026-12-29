@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     'Web development, ERP systems, machine learning, data analytics, cloud & DevOps, and AMC support. All in-house, all from Nashik.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'Services — Web Dev, ERP, ML, Analytics & More | Apex Intelligence',
+    title: 'Services — Web Dev, ERP, ML, Analytics & More | Skyvolt',
     description:
       'Web development, ERP systems, machine learning, data analytics, cloud & DevOps, and AMC support. All in-house, all from Nashik.',
     url: '/services',

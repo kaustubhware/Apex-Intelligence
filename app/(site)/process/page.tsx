@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     'Four steps, no surprises: discovery, design with a fixed quote, build with weekly demos, and launch with 30 days of hypercare.',
   alternates: { canonical: '/process' },
   openGraph: {
-    title: 'How We Work — Our Process | Apex Intelligence',
+    title: 'How We Work — Our Process | Skyvolt',
     description:
       'Four steps, no surprises: discovery, design with a fixed quote, build with weekly demos, and launch with 30 days of hypercare.',
     url: '/process',
@@ -35,7 +35,7 @@ export default function Page() {
       <section className="band"><div className="wrap">
         <h2>Us vs. a typical agency</h2><p className="sub">Most agencies make the process complicated. We keep it simple.</p>
         <div className="compare" tabIndex={0} role="region" aria-label="Comparison table"><table>
-          <thead><tr><th>What clients care about</th><th>Apex Intelligence</th><th>Typical agency</th></tr></thead>
+          <thead><tr><th>What clients care about</th><th>Skyvolt</th><th>Typical agency</th></tr></thead>
           <tbody>{compare.map(r => <tr key={r[0]}>{r.map(c => <td key={c}>{c}</td>)}</tr>)}</tbody>
         </table></div>
       </div></section>

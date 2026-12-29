@@ -52,7 +52,7 @@ const TO = process.env.CONTACT_TO ?? contact.email;
  * in From is what gets mail rejected by SPF and DMARC.
  */
 const FROM =
-  process.env.CONTACT_FROM ?? `"Apex Intelligence Website" <${process.env.SMTP_USER ?? TO}>`;
+  process.env.CONTACT_FROM ?? `"Skyvolt Website" <${process.env.SMTP_USER ?? TO}>`;
 
 /* ------------------------------------------------------------------ */
 /* SMTP                                                                */

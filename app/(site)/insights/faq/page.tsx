@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     'Costs, timelines, code ownership, integrations, support and response times — answered plainly, before you have to ask.',
   alternates: { canonical: '/insights/faq' },
   openGraph: {
-    title: 'FAQ | Apex Intelligence',
+    title: 'FAQ | Skyvolt',
     description: 'Costs, timelines, ownership, integrations and support — answered plainly.',
     url: '/insights/faq',
   },

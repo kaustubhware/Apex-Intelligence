@@ -6,12 +6,12 @@ import { contact } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Call, WhatsApp or email Apex Intelligence in Nashik. Send a brief and we usually reply the same day with a clear plan and a fixed price.',
+    'Call, WhatsApp or email Skyvolt in Nashik. Send a brief and we usually reply the same day with a clear plan and a fixed price.',
   alternates: { canonical: '/contact' },
   openGraph: {
-    title: 'Contact Us | Apex Intelligence',
+    title: 'Contact Us | Skyvolt',
     description:
-      'Call, WhatsApp or email Apex Intelligence in Nashik. Send a brief and we usually reply the same day with a clear plan and a fixed price.',
+      'Call, WhatsApp or email Skyvolt in Nashik. Send a brief and we usually reply the same day with a clear plan and a fixed price.',
     url: '/contact',
   },
 };

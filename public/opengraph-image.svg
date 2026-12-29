@@ -15,9 +15,9 @@
     <circle cx="960" cy="150" r="140"/>
     <circle cx="960" cy="150" r="80"/>
   </g>
-  <path d="M960 70 L1020 210 H990 L960 140 L930 210 H900 Z" fill="url(#accent)" opacity="0.9"/>
+  <path d="M976 66 L904 152 H949 L937 226 L1016 128 H970 Z" fill="url(#accent)" opacity="0.9"/>
   <text x="90" y="250" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#F0808C" letter-spacing="6">SYSTEMS STUDIO — NASHIK, INDIA</text>
-  <text x="90" y="360" font-family="Helvetica, Arial, sans-serif" font-size="80" font-weight="bold" fill="#F9F7F4">Apex Intelligence</text>
+  <text x="90" y="360" font-family="Helvetica, Arial, sans-serif" font-size="80" font-weight="bold" fill="#F9F7F4">Skyvolt</text>
   <text x="90" y="440" font-family="Helvetica, Arial, sans-serif" font-size="38" fill="#A3B5BF">Web · ERP · Machine Learning · Cloud</text>
   <rect x="90" y="500" width="380" height="4" fill="url(#accent)"/>
   <text x="90" y="560" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#A3B5BF">Fixed quotes · 14-day demo · Real support</text>

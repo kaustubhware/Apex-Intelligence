@@ -6,12 +6,12 @@ import { numbers, promises, values } from '@/lib/home';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Four engineers from Nashik building software people actually use. Learn how Apex Intelligence works, what we value, and who we build for.',
+    'Four engineers from Nashik building software people actually use. Learn how Skyvolt works, what we value, and who we build for.',
   alternates: { canonical: '/about' },
   openGraph: {
-    title: 'About Us | Apex Intelligence',
+    title: 'About Us | Skyvolt',
     description:
-      'Four engineers from Nashik building software people actually use. Learn how Apex Intelligence works, what we value, and who we build for.',
+      'Four engineers from Nashik building software people actually use. Learn how Skyvolt works, what we value, and who we build for.',
     url: '/about',
   },
 };
@@ -23,7 +23,7 @@ export default function Page() {
       <section className="band"><div className="wrap two">
         <h2>Why we started</h2>
         <Reveal className="prose">
-          <p>We started Apex Intelligence in 2025 after seeing the same problem everywhere: expensive software that nobody used. Vendors who disappeared after launch. Systems that needed a consultant just to run a report.</p>
+          <p>We started Skyvolt in 2025 after seeing the same problem everywhere: expensive software that nobody used. Vendors who disappeared after launch. Systems that needed a consultant just to run a report.</p>
           <p>We work with clients in retail, construction, hospitality, and telecom. We build their websites, ERP systems, dashboards, and cloud setups.</p>
           <p className="pull">Software should work for the people using it, not the other way around.</p>
         </Reveal>

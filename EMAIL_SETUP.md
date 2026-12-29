@@ -36,7 +36,7 @@ SMTP_HOST=smtp.hostinger.com
 SMTP_PORT=465
 SMTP_USER=info@apexintelligence.in
 SMTP_PASS=<your mailbox password>
-CONTACT_FROM="Apex Intelligence Website <info@apexintelligence.in>"
+CONTACT_FROM="Skyvolt Website <info@apexintelligence.in>"
 ```
 
 Port 465 uses implicit SSL, which is what Hostinger recommends. If it is
@@ -105,7 +105,7 @@ Requires verifying `apexintelligence.in` at
 ```bash
 CONTACT_TO=info@apexintelligence.in
 RESEND_API_KEY=re_xxxxxxxxxxxx
-CONTACT_FROM="Apex Intelligence Website <website@apexintelligence.in>"
+CONTACT_FROM="Skyvolt Website <website@apexintelligence.in>"
 ```
 
 No code change — the route picks it up automatically.

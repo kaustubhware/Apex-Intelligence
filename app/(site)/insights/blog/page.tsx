@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     'Practical writing on ERP, cloud cost, security, analytics and machine learning for Indian SMEs — from the people doing the work.',
   alternates: { canonical: '/insights/blog' },
   openGraph: {
-    title: 'Blog | Apex Intelligence',
+    title: 'Blog | Skyvolt',
     description: 'Practical writing on ERP, cloud, security and analytics for Indian SMEs.',
     url: '/insights/blog',
   },

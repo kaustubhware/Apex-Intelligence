@@ -8,7 +8,7 @@
 import type { NavGroup, SocialLink } from '@/types';
 
 export const siteConfig = {
-  name: 'Apex Intelligence',
+  name: 'Skyvolt',
   tagline: '// Systems Studio',
   /**
    * Used to build canonical URLs, OpenGraph tags and the sitemap.
@@ -21,7 +21,7 @@ export const siteConfig = {
       ? `https://${process.env.VERCEL_URL}`
       : 'https://apexintelligence.in'),
   description:
-    'Apex Intelligence builds websites, ERP systems, and ML solutions for businesses in Nashik and across India. Fixed quotes, fast delivery, real support.',
+    'Skyvolt builds websites, ERP systems, and ML solutions for businesses in Nashik and across India. Fixed quotes, fast delivery, real support.',
   locale: 'en_IN',
   founded: 2025,
 } as const;

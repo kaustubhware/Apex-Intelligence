@@ -23,11 +23,11 @@ const menu: { label: string; href: string; items?: Item[] }[] = [
 
 export function Logo() {
   return (
-    <Link href="/" className="logo" aria-label="Apex Intelligence, home">
+    <Link href="/" className="logo" aria-label="Skyvolt, home">
       <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden>
-        <path d="M14 3 26 25H18.6L14 16.2 9.4 25H2Z" fill="var(--ember)" />
+        <path d="M17 2 5 16h7.5L10.5 26 23 11.5h-7.5Z" fill="var(--ember)" />
       </svg>
-      Apex Intelligence
+      Skyvolt
     </Link>
   );
 }

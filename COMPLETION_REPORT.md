@@ -1,6 +1,6 @@
 # Migration completion report
 
-**Project:** Apex Intelligence marketing site
+**Project:** Skyvolt marketing site
 **Migration:** static HTML → Next.js 14 (App Router) + TypeScript
 **Date:** 28 July 2026
 **Status:** complete, builds clean, ready to deploy
