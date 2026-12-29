@@ -7,7 +7,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [3.0.0] — Unreleased (branch `new-design`)
+## [3.0.0] — Unreleased (branch `apex-new-design-red`)
 
 ### Changed
 - New visual design on every page. Addresses, metadata, structured data, the
