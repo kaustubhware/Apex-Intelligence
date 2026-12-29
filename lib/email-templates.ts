@@ -12,7 +12,7 @@
 import type { ContactPayload } from '@/types';
 import { contact, siteConfig } from './site';
 
-const BRAND = '#E4570F';
+const BRAND = '#C82436';
 const INK = '#171310';
 const MUTED = '#5B5650';
 const LINE = '#EADFD4';

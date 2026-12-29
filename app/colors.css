@@ -1,0 +1,53 @@
+/* ============================================================
+   ALL SITE COLOURS ARE IN THIS FILE
+   Change a value, save, and the whole site updates.
+   ============================================================ */
+
+:root {
+  /* ---- 1. MAIN COLOURS: most changes only need these six ---- */
+  --main-red:        #C82436;     /* highlights, logo, links, charts, numbers */
+  --main-navy:       #0B2026;     /* dark sections, footer, dark buttons */
+  --main-navy-light: #1B3139;     /* panels inside dark sections, main text */
+  --main-page:       #F9F7F4;     /* page background, text on dark sections */
+  --main-section:    #EEEDE9;     /* alternate section background */
+  --main-white:      #FFFFFF;     /* cards, text on buttons */
+
+  /* ---- 2. BUTTONS ---- */
+  --button:          var(--main-red);
+  --button-hover:    #A81C2C;
+  --button-text:     var(--main-white);
+  --whatsapp:        #128C4B;
+  --text-on-red:     var(--main-white);   /* labels on red shapes in pictures and lists */
+
+  /* ---- 3. TEXT AND LINES ---- */
+  --link:            var(--main-red);
+  --link-on-dark:    #F0808C;     /* small red text on navy, in both themes */
+  --text-main:       var(--main-navy-light);
+  --text-soft:       #5A6F77;     /* paragraphs on light sections */
+  --text-soft-dark:  #A3B5BF;     /* paragraphs on dark sections */
+  --lines:           #D5DADA;     /* borders on light sections */
+  --lines-dark:      #2B4852;     /* borders on dark sections */
+
+  /* ---- 4. MOVING RIBBONS ---- */
+  --ribbon-main:     var(--main-red);
+  --ribbon-edge:     #1B5162;
+
+  /* ---- 5. ILLUSTRATIONS AND DEMO CHART ---- */
+  --picture-tint:    color-mix(in srgb, var(--main-red) 38%, var(--main-white));
+  --picture-lines:   #BCC7CB;
+  --picture-grey:    #C4CCD6;
+}
+
+/* ---- 6. DARK THEME: used when a visitor clicks the moon icon ---- */
+.dark {
+  --dark-page:          #0F2A32;
+  --dark-section:       #143540;
+  --dark-card:          #1A3B46;
+  --dark-text:          var(--main-page);
+  --dark-text-soft:     #A9BAC3;
+  --dark-lines:         #2F5361;
+  --dark-picture-tint:  color-mix(in srgb, var(--main-red) 62%, var(--dark-card));
+  --dark-picture-lines: #3D6472;
+  --dark-picture-soft:  #285162;
+  --dark-picture-grey:  #4C7382;
+}

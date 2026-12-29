@@ -1,45 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { FaWhatsapp } from 'react-icons/fa';
 
-import ThemeScript from '@/components/layout/ThemeScript';
-import WhatsAppButton from '@/components/ui/WhatsAppButton';
+import { JsonLd } from '@/components/Blocks';
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { siteConfig, contact } from '@/lib/site';
 
-import '@/styles/base.css';
-import '@/styles/3d.css';
-import '@/styles/responsive.css';
+import './globals.css';
 
-/**
- * Fonts are self-hosted by next/font — no render-blocking request to
- * Google, and no layout shift. The CSS variables below are what
- * globals.css / home.css reference.
- */
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-});
+/** Fonts are self-hosted by next/font, so visitors request nothing from Google. */
+const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--sans', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--mono', display: 'swap' });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-ibm',
-  display: 'swap',
-});
+/** Applies the saved theme before the first paint. */
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('apexTheme')==='dark')d.classList.add('dark')}catch(e){}})()`;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F4EE' },
-    { media: '(prefers-color-scheme: dark)', color: '#15120F' },
-  ],
+  themeColor: '#0B2026',
   width: 'device-width',
   initialScale: 1,
 };
@@ -52,6 +30,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  icons: { icon: '/icon.svg' },
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -133,32 +112,17 @@ const organisationSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${ibmPlexMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Font Awesome supplies every icon in the design. Preconnect keeps
-            the round-trip off the critical path. */}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger -- structured data must be inline JSON-LD
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <JsonLd data={organisationSchema} />
       </head>
       <body>
-        <ThemeScript />
-        {children}
-        <WhatsAppButton />
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <a className="wa" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><FaWhatsapp aria-hidden /></a>
       </body>
     </html>
   );

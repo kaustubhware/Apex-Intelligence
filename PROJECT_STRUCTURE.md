@@ -1,5 +1,9 @@
 # Project structure
 
+> **Out of date in places:** the `new-design` branch replaced the styling, 3D scenes
+> and components described here. Colours are now in `app/colors.css`. See the 3.0.0
+> entry in [CHANGELOG.md](CHANGELOG.md).
+
 ```
 Apex-Intelligence/
 ├── app/                      # routes (Next.js App Router)

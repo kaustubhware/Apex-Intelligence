@@ -1,6 +1,6 @@
 {
   "name": "apex-intelligence",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "description": "Apex Intelligence — web, ERP, ML, analytics and cloud development studio in Nashik, India.",
   "private": true,
   "engines": {
@@ -15,18 +15,18 @@
     "test:email": "node scripts/test-email.mjs"
   },
   "dependencies": {
+    "framer-motion": "^10.18.0",
     "next": "14.2.15",
     "nodemailer": "^6.9.15",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "three": "0.160.1"
+    "react-icons": "^4.12.0"
   },
   "devDependencies": {
     "@types/node": "20.14.10",
     "@types/nodemailer": "^6.4.16",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
-    "@types/three": "0.160.0",
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.15",
     "typescript": "5.5.4"

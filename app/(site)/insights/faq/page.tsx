@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-
-import FaqAccordion from '@/components/sections/FaqAccordion';
-import LazyScene from '@/components/three/LazyScene';
+import { Closing, Faqs, JsonLd, PageHead } from '@/components/Blocks';
 import { allFaqs, faqGroups } from '@/lib/faq';
 import { contact } from '@/lib/site';
 
@@ -18,111 +15,27 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FaqPage() {
-  /** FAQPage schema — these can surface directly in search results. */
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: allFaqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  };
+/** FAQPage schema — these can surface directly in search results. */
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
 
+export default function Page() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger -- structured data must be inline JSON-LD
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-
-      <section className="page-hero" data-apex-3d="lattice">
-        <LazyScene scene="lattice" />
-        <div className="page-hero-content">
-          <span className="section-tag">FAQ</span>
-          <h1>
-            Questions we get
-            <br />
-            <span className="highlight">before every project</span>
-          </h1>
-          <p>
-            {allFaqs.length} answers covering cost, timelines, ownership, integrations and
-            support. If yours is not here, call {contact.phoneDisplay} and ask.
-          </p>
-        </div>
-      </section>
-
-      <nav className="detail-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href="/insights">Insights</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">FAQ</span>
-      </nav>
-
-      {/* ── section jump links ── */}
-      <section className="section detail-facts-section">
-        {/* five columns, but only where five columns fit — the count is
-            handled in detail.css, not inline, so the media queries win */}
-        <div className="detail-facts detail-facts-five depth-scene">
-          {faqGroups.map((group, i) => (
-            <a
-              key={group.id}
-              href={`#${group.id}`}
-              className={`detail-fact reveal-3d${i % 4 ? ` d${i % 4}` : ''}`}
-              data-tilt
-              data-tilt-max="5"
-              style={{ textDecoration: 'none' }}
-            >
-              <span className="detail-fact-label">
-                <i className={group.icon} aria-hidden="true" /> {group.items.length} answers
-              </span>
-              <strong className="detail-fact-value">{group.title}</strong>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* ── grouped questions ── */}
-      {faqGroups.map((group, i) => (
-        <section
-          key={group.id}
-          id={group.id}
-          className="section"
-          style={i % 2 === 1 ? { background: 'var(--bg-secondary)' } : undefined}
-        >
-          <div className="section-header reveal">
-            <span className="section-tag">
-              <i className={group.icon} aria-hidden="true" /> {group.title}
-            </span>
-            <h2 className="section-title">{group.title}</h2>
-            <p className="section-subtitle">{group.intro}</p>
-          </div>
-          <FaqAccordion items={group.items} />
-        </section>
-      ))}
-
-      <section className="section detail-cta-section">
-        <div className="detail-cta reveal-3d" data-tilt data-tilt-max="3">
-          <div>
-            <h2>Still have a question?</h2>
-            <p>
-              Call, WhatsApp or send a brief. You will get a straight answer from someone who
-              would be working on the project, not a sales rep.
-            </p>
-          </div>
-          <div className="detail-cta-actions">
-            <Link href="/contact" className="cta-button">
-              Ask us directly
-            </Link>
-            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="sdc-cta">
-              <i className="fab fa-whatsapp" aria-hidden="true" /> WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
+      <JsonLd data={schema} />
+      <PageHead title="Questions we get before every project" trail={[{ label: 'Insights', href: '/insights' }]}>{allFaqs.length} answers covering cost, timelines, ownership, integrations and support. If yours is not here, call {contact.phoneDisplay} and ask.</PageHead>
+      <section className="band"><div className="wrap">
+        <nav className="jump" aria-label="Question groups" style={{ marginBottom: 64 }}>{faqGroups.map(g => <a key={g.id} href={`#${g.id}`}>{g.title}</a>)}</nav>
+        {faqGroups.map(g => <div key={g.id} id={g.id} className="two group"><div><h2>{g.title}</h2><p className="sub">{g.intro}</p></div><Faqs items={g.items} /></div>)}
+      </div></section>
+      <Closing title="Still have a question?" text="Call, WhatsApp or send a brief. You will get a straight answer from someone who would be working on the project, not a sales rep." cta="Ask us directly"><a className="more" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp us</a></Closing>
     </>
   );
 }

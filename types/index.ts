@@ -28,23 +28,6 @@ export interface SocialLink {
   icon: string;
 }
 
-/** WebGL scene variants mounted by <Scene3D />. */
-export type SceneName = 'core' | 'lattice';
-
-export interface ScenePalette {
-  core: number;
-  rim: number;
-  particle: number;
-  wire: number;
-  grid: number;
-  fog: number;
-  coreAlpha: number;
-  wireAlpha: number;
-  partAlpha: number;
-  gridAlpha: number;
-  additive: boolean;
-}
-
 /** Payload accepted by POST /api/contact. */
 export interface ContactPayload {
   name: string;
@@ -55,3 +38,8 @@ export interface ContactPayload {
 }
 
 export type ContactStatus = 'idle' | 'submitting' | 'success' | 'error';
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}

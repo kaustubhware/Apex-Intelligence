@@ -4,19 +4,6 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
 
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-    ],
-  },
-
-  // three.js ships untranspiled ESM; let Next optimise the barrel import
-  // so only the classes the scenes touch land in the client bundle.
-  experimental: {
-    optimizePackageImports: ['three'],
-  },
-
   async headers() {
     return [
       {

@@ -6,7 +6,7 @@
  * find their section rather than scrolling all of it.
  */
 
-import type { FaqEntry } from '@/components/sections/FaqAccordion';
+import type { FaqEntry } from '@/types';
 
 export interface FaqGroup {
   id: string;

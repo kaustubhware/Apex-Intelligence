@@ -5,7 +5,7 @@
  * accordion and the FAQPage structured data without drifting apart.
  */
 
-import type { FaqEntry } from '@/components/sections/FaqAccordion';
+import type { FaqEntry } from '@/types';
 
 export const faqs: FaqEntry[] = [
   {

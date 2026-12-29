@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { pageCount } from '@/components/BlogList';
 import { services } from '@/lib/services';
 import { routes, siteConfig } from '@/lib/site';
 
@@ -22,5 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  const blogRoutes = Array.from({ length: pageCount - 1 }, (_, i) => ({
+    url: `${siteConfig.url}/insights/blog/page/${i + 2}`,
+    lastModified,
+    changeFrequency: 'weekly' as const,
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }

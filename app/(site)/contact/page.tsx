@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-
-import ContactForm from '@/components/sections/ContactForm';
-import LazyScene from '@/components/three/LazyScene';
+import { PageHead } from '@/components/Blocks';
+import ContactForm from '@/components/ContactForm';
+import { contact } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -16,55 +16,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default function Page() {
   return (
     <>
-      <section className="page-hero" data-apex-3d="lattice">
-              <LazyScene scene="lattice" />
-              <div className="page-hero-content">
-                  <span className="section-tag">Get In Touch</span>
-                  <h1>Let&apos;s talk about<br /><span className="highlight">your project</span></h1>
-                  <p>Drop us a message or call directly. We usually reply the same day.</p>
-              </div>
-          </section>
-
-          <section className="section">
-              <div className="contact-grid">
-                  <div className="contact-info">
-                      <div className="contact-item reveal-3d" data-tilt="" data-tilt-max="5">
-                          <i className="fas fa-phone"></i>
-                          <div>
-                              <h3>Phone</h3>
-                              <p><a href="tel:+919145310264">+91 91453 10264</a></p>
-                          </div>
-                      </div>
-                      <div className="contact-item reveal-3d" data-tilt="" data-tilt-max="5">
-                          <i className="fab fa-whatsapp"></i>
-                          <div>
-                              <h3>WhatsApp</h3>
-                              <p><a href="https://wa.me/919145310264" target="_blank" rel="noopener">+91 91453 10264</a></p>
-                          </div>
-                      </div>
-                      <div className="contact-item reveal-3d" data-tilt="" data-tilt-max="5">
-                          <i className="fas fa-envelope"></i>
-                          <div>
-                              <h3>Email</h3>
-                              <p><a href="mailto:info@apexintelligence.in">info@apexintelligence.in</a></p>
-                          </div>
-                      </div>
-                      <div className="contact-item reveal-3d" data-tilt="" data-tilt-max="5">
-                          <i className="fas fa-map-marker-alt"></i>
-                          <div>
-                              <h3>Address</h3>
-                              <p>G-square Jatra Hotel<br />Nashik, Maharashtra</p>
-                          </div>
-                      </div>
-                  </div>
-
-            
-                  <ContactForm />
-              </div>
-          </section>
+      <PageHead title="Let's talk about your project">Drop us a message or call directly. We usually reply the same day.</PageHead>
+      <section className="band"><div className="wrap two">
+        <dl className="reach">
+          <div><dt>Phone</dt><dd><a href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">{contact.phoneDisplay}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={contact.emailHref}>{contact.email}</a></dd></div>
+          <div><dt>Address</dt><dd>{contact.addressLines.join(', ')}</dd></div>
+        </dl>
+        <ContactForm />
+      </div></section>
     </>
   );
 }

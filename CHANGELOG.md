@@ -7,6 +7,28 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [3.0.0] — Unreleased (branch `new-design`)
+
+### Changed
+- New visual design on every page. Addresses, metadata, structured data, the
+  contact form's checks and email delivery are unchanged.
+- **All site colours are in `app/colors.css`.** Layout styles are in
+  `app/globals.css`. Email colours are in `lib/email-templates.ts` and the
+  icon and share image are in `public/`, because those cannot read CSS.
+- Homepage, menu and overview wording is in `lib/home.ts`.
+- `/products` lists the unnamed case studies from `lib/work.ts`. Client names
+  are no longer shown anywhere.
+- The site opens in the light theme until a visitor picks dark.
+- The blog shows six articles a page.
+
+### Removed
+- three.js scenes, Font Awesome, stock photos, and the old `styles/` and
+  `hooks/` folders. Placeholder social links that led nowhere.
+- Three 2025 blog teasers on `/insights` whose links led nowhere; the page now
+  shows the latest articles from `lib/blog.ts`.
+
+---
+
 ## [2.3.0] — 2026-08-04
 
 ### Added — the contact form now actually delivers
