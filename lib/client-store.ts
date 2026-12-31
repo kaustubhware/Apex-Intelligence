@@ -32,7 +32,8 @@ export async function readClients(): Promise<ClientData> {
   }
   const latest = (await list({ prefix: DATA })).blobs.sort((a, b) => b.pathname.localeCompare(a.pathname))[0];
   if (!latest) return defaults();
-  const res = await fetch(latest.url, { cache: 'no-store' });
+  // Not 'no-store': Next refuses that while building a public page. Each save has its own address, so this is never out of date.
+  const res = await fetch(latest.url, { cache: 'force-cache' });
   if (!res.ok) throw new Error(`Client list could not be read (${res.status})`);
   return parse(await res.json());
 }

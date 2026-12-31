@@ -18,6 +18,9 @@ export const loginOff = () => isDev && process.env.ADMIN_LOGIN_REQUIRED?.trim().
 const first = () => process.env.ADMIN_PASSWORD ?? '';
 export const adminReady = () => first().length >= MIN_LENGTH;
 
+/** Why admin is off. Says nothing about the password itself beyond missing or too short. */
+export const offReason = () => (first() ? `ADMIN_PASSWORD is too short. Use ${MIN_LENGTH} characters or more.` : 'ADMIN_PASSWORD is missing or empty.');
+
 /** Known only to the server. Without it the stored record is useless, even to someone who finds its address. */
 const secret = () => process.env.BLOB_READ_WRITE_TOKEN || (isDev ? 'local-preview' : '');
 export const canChangePassword = () => Boolean(secret());
