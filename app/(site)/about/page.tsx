@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | Skyvolt`, description, url: '/about' },
 };
 
+export const revalidate = 3600;
+
 export default function Page() {
   return (
     <>

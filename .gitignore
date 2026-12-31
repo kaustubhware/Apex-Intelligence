@@ -30,3 +30,6 @@ Thumbs.db
 *.tsbuildinfo
 .vercel
 .env*
+
+# clients added in the local preview
+.local-data/

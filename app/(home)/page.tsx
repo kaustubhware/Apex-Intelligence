@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
+export const revalidate = 3600;
+
 const websiteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name: siteConfig.name, url: siteConfig.url };
 
 export default function Page() {
@@ -72,7 +74,7 @@ export default function Page() {
         </div>
       </section>
 
-      <Clients />
+      <Clients limit={12} />
 
       <section className="band">
         <div className="wrap two">

@@ -48,14 +48,14 @@ export const promises = [
   'Site visits in Maharashtra',
 ];
 
-/** Software clients from the Apex Intelligence years. Shown on the homepage and About. */
-export const clients = [
-  { name: 'PNG Jewelers', work: 'Inventory and customer analytics system' },
+/** Starting list of software clients. Once a change is saved at /admin, that list is used instead. */
+export const clients: { name: string; work: string; image?: string }[] = [
+  { name: 'PNG Jewelers', work: 'Inventory and customer analytics system', image: '/clients/png-jewelers.webp' },
   { name: 'Giri Construction', work: 'Project tracking and resource management' },
-  { name: 'PhoneWale', work: 'E-commerce and retail management platform' },
-  { name: 'Cellular Care Centre', work: 'Service tracking and job management system' },
-  { name: 'DMart', work: 'Retail analytics and inventory reporting' },
-  { name: 'Ibis Hotels', work: 'Booking and operations management system' },
+  { name: 'PhoneWale', work: 'E-commerce and retail management platform', image: '/clients/phonewale.webp' },
+  { name: 'Cellular Care Centre', work: 'Service tracking and job management system', image: '/clients/cellular-care-centre.webp' },
+  { name: 'DMart', work: 'Retail analytics and inventory reporting', image: '/clients/dmart.webp' },
+  { name: 'Ibis Hotels', work: 'Booking and operations management system', image: '/clients/ibis-hotels.webp' },
 ];
 
 /** Markets we are aiming for, not past clients. Do not add organisation names or emblems without written permission. */

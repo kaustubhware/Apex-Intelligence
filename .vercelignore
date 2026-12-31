@@ -4,3 +4,4 @@ docs
 scripts
 *.md
 .env*
+.local-data

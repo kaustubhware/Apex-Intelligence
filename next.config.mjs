@@ -1,3 +1,8 @@
+import { fileURLToPath } from 'node:url';
+
+// Where the local preview keeps clients added at /admin, wherever the server was started from.
+process.env.LOCAL_DATA_DIR = fileURLToPath(new URL('./.local-data', import.meta.url));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,

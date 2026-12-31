@@ -4,7 +4,7 @@
   "description": "Skyvolt website: semiconductor test equipment and supplies in India.",
   "private": true,
   "engines": {
-    "node": ">=18.17.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "next dev",
@@ -15,6 +15,7 @@
     "test:email": "node scripts/test-email.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "framer-motion": "^10.18.0",
     "next": "14.2.15",
     "nodemailer": "^6.9.15",
