@@ -13,8 +13,8 @@ import type { ClientData, ClientItem } from './client-types';
 
 export const CLIENTS_TAG = 'clients';
 const DATA = 'clients/data-';
-const dir = process.env.LOCAL_DATA_DIR ?? path.join(process.cwd(), '.local-data');
-const isDev = process.env.NODE_ENV === 'development';
+export const localDir = process.env.LOCAL_DATA_DIR ?? path.join(process.cwd(), '.local-data');
+export const isDev = process.env.NODE_ENV === 'development';
 
 export const storageReady = () => isDev || Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
@@ -27,7 +27,7 @@ const parse = (data: ClientData | ClientItem[]): ClientData => (Array.isArray(da
 export async function readClients(): Promise<ClientData> {
   if (!storageReady()) return defaults();
   if (isDev) {
-    try { return parse(JSON.parse(await readFile(path.join(dir, 'clients.json'), 'utf8'))); }
+    try { return parse(JSON.parse(await readFile(path.join(localDir, 'clients.json'), 'utf8'))); }
     catch (err) { if ((err as NodeJS.ErrnoException).code === 'ENOENT') return defaults(); throw err; }
   }
   const latest = (await list({ prefix: DATA })).blobs.sort((a, b) => b.pathname.localeCompare(a.pathname))[0];
@@ -47,7 +47,7 @@ export async function publicClients(): Promise<ClientData> {
 
 export async function saveClients(data: ClientData) {
   const body = JSON.stringify(data, null, 2);
-  if (isDev) { await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, 'clients.json'), body); return; }
+  if (isDev) { await mkdir(localDir, { recursive: true }); await writeFile(path.join(localDir, 'clients.json'), body); return; }
   // A new file each time, because an overwritten one can be served from cache for a while.
   const saved = await put(`${DATA}${Date.now()}.json`, body, { access: 'public', contentType: 'application/json', addRandomSuffix: true });
   const old = (await list({ prefix: DATA })).blobs.filter((b) => b.pathname < saved.pathname).map((b) => b.url);
@@ -69,7 +69,7 @@ export async function saveImage(bytes: Buffer): Promise<string | null> {
   const ext = sniff(bytes);
   if (!ext) return null;
   const name = `${randomUUID()}.${ext}`;
-  if (isDev) { await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, name), bytes); return `/api/client-images/${name}`; }
+  if (isDev) { await mkdir(localDir, { recursive: true }); await writeFile(path.join(localDir, name), bytes); return `/api/client-images/${name}`; }
   return (await put(`clients/images/${name}`, bytes, { access: 'public', contentType: types[ext] })).url;
 }
 
@@ -78,13 +78,13 @@ const localName = /^[0-9a-f-]{36}\.(png|jpg|webp)$/;
 export async function readLocalImage(name: string) {
   const ext = name.match(localName)?.[1] as keyof typeof types | undefined;
   if (!isDev || !ext) return null;
-  try { return { bytes: await readFile(path.join(dir, name)), type: types[ext] }; } catch { return null; }
+  try { return { bytes: await readFile(path.join(localDir, name)), type: types[ext] }; } catch { return null; }
 }
 
 export async function deleteImage(url?: string) {
   if (!url || url.startsWith('/clients/')) return; // starting logos ship with the site
   try {
     if (!isDev) await del(url);
-    else { const name = url.split('/').pop() ?? ''; if (localName.test(name)) await unlink(path.join(dir, name)); }
+    else { const name = url.split('/').pop() ?? ''; if (localName.test(name)) await unlink(path.join(localDir, name)); }
   } catch (err) { console.warn('[clients] image not removed:', err); }
 }

@@ -12,9 +12,9 @@ const PAGE_SIZE = 10;
 const MAX_IMAGE = 1024 * 1024;
 const fail = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status });
 
-function refused(request: Request) {
+async function refused(request: Request) {
   if (request.method !== 'GET' && !sameSite(request)) return fail('Request refused.', 403);
-  if (!signedIn()) return fail('Please sign in again.', 401);
+  if (!(await signedIn())) return fail('Please sign in again.', 401);
   if (!storageReady()) return fail('Image storage is not connected yet.', 503);
   return null;
 }
@@ -27,9 +27,7 @@ async function commit(data: ClientData) {
 }
 
 const guard = (run: (request: Request) => Promise<NextResponse>) => async (request: Request) => {
-  const no = refused(request);
-  if (no) return no;
-  try { return await run(request); }
+  try { return (await refused(request)) ?? (await run(request)); }
   catch (err) { console.error('[admin] clients:', err); return fail('Could not save or load. Please try again.', 500); }
 };
 

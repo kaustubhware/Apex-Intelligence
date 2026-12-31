@@ -27,7 +27,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Past software clients and target sectors are listed on the homepage and About
   (`clients` and `sectors` in `lib/home.ts`).
 - Admin page at `/admin` to add, copy, edit and remove clients and their logos, and
-  to choose the layout. Needs `ADMIN_PASSWORD`, and a public Vercel Blob store when live.
+  to choose the layout and change the password. Needs `ADMIN_PASSWORD`, and a public Vercel Blob store when live.
 
 ### Removed
 - three.js scenes, Font Awesome, stock photos, and the old `styles/` and

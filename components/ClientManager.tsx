@@ -23,7 +23,7 @@ async function shrink(file: File): Promise<Blob> {
   return new Promise((done, stop) => canvas.toBlob((b) => (b ? done(b) : stop(new Error('Image not readable'))), 'image/webp', 0.9));
 }
 
-export default function ClientManager() {
+export default function ClientManager({ canSignOut }: { canSignOut: boolean }) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [list, setList] = useState<List | null>(null);
@@ -163,7 +163,7 @@ export default function ClientManager() {
         <span>Page {list.page} of {list.pages}</span>
         <button type="button" className="btn small ghost" disabled={list.page >= list.pages} onClick={() => load(list.page + 1)}>Next</button>
       </div>}
-      <p><button type="button" className="more" onClick={signOut}>Sign out</button></p>
+      {canSignOut && <p><button type="button" className="more" onClick={signOut}>Sign out</button></p>}
     </>
   );
 }
