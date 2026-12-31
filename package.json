@@ -1,7 +1,7 @@
 {
   "name": "skyvolt",
   "version": "3.0.0",
-  "description": "Skyvolt — web, ERP, ML, analytics and cloud development studio in Nashik, India.",
+  "description": "Skyvolt website: semiconductor test equipment and supplies in India.",
   "private": true,
   "engines": {
     "node": ">=18.17.0"

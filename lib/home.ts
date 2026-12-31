@@ -1,109 +1,67 @@
 /**
- * Short content for the homepage, menus and overview pages.
- * Full service pages: lib/services.ts. Case studies and tools: lib/work.ts.
- * Contact details: lib/site.ts.
+ * Short content for the homepage, About and How we work pages.
+ * Services: lib/equipment.ts. Contact details: lib/site.ts.
  */
 
-export type ArtId = 'web' | 'apps' | 'erp' | 'ml' | 'analytics' | 'cloud' | 'maintenance';
+export const audiences = ['Chip design teams', 'Assembly and test plants', 'Validation labs', 'SSD makers and refurbishers', 'Electronics manufacturers', 'Colleges and research labs'];
 
-export interface ServiceCard {
-  art: ArtId;
-  /** Matches the page address in lib/services.ts */
-  slug: string;
-  name: string;
-  short: string;
-  line: string;
-  text: string;
-  items: string[];
-}
-
-export const serviceCards: ServiceCard[] = [
-  {
-    art: 'erp', slug: 'erp-systems', name: 'ERP Systems', short: 'ERP',
-    line: 'Stock, payroll and accounts in one place',
-    text: 'Custom ERP that connects with Tally, POS, and your existing systems. Inventory, HR, payroll, and finance all in one place.',
-    items: ['Custom ERP development', 'Tally and POS integration', 'Inventory and supply chain', 'HR, payroll and finance automation'],
-  },
-  {
-    art: 'web', slug: 'web-development', name: 'Web Development', short: 'Web',
-    line: 'Stores and portals that take real orders',
-    text: 'Online stores, admin panels, order tracking systems, and custom portals. We handle design, development, and launch end to end.',
-    items: ['E-commerce stores', 'Admin panels and dashboards', 'Order handling and tracking', 'Custom CMS and content portals', 'Payment gateway integration', 'Mobile-responsive design'],
-  },
-  {
-    art: 'apps', slug: 'enterprise-apps', name: 'Enterprise Apps', short: 'Apps',
-    line: 'Apps built around how your team works',
-    text: 'Custom web, mobile, and desktop apps built for how your business actually works. We handle UI, backend, APIs, and deployment.',
-    items: ['Web and mobile applications', 'Flutter and React Native', 'REST and GraphQL APIs', 'Progressive web apps'],
-  },
-  {
-    art: 'analytics', slug: 'data-analytics', name: 'Data Analytics & BI', short: 'Analytics',
-    line: 'Live reports instead of weekly summaries',
-    text: "Power BI and Tableau dashboards, data pipelines, and live reports. See what's happening in your business without waiting for a weekly summary.",
-    items: ['Power BI and Tableau dashboards', 'Data warehousing and ETL', 'Real-time reporting', 'Sales and operations analytics'],
-  },
-  {
-    art: 'ml', slug: 'machine-learning', name: 'Machine Learning', short: 'ML',
-    line: 'AI only where it saves you real time',
-    text: 'Predictive models, image recognition, NLP, and recommendation systems. We only add AI where it saves you real time, not just to look impressive.',
-    items: ['Predictive analytics', 'Computer vision', 'NLP and chatbots', 'Recommendation engines'],
-  },
-  {
-    art: 'cloud', slug: 'cloud-devops', name: 'Cloud & DevOps', short: 'Cloud',
-    line: "Set up properly, so it doesn't break at 2am",
-    text: 'AWS, Azure, and GCP setup with Docker, Kubernetes, and CI/CD pipelines. We handle the infrastructure so you can run the business.',
-    items: ['AWS, Azure and GCP setup', 'Docker and Kubernetes', 'CI/CD pipelines', 'Infrastructure as code (Terraform)'],
-  },
-  {
-    art: 'maintenance', slug: 'maintenance-amc', name: 'Maintenance & AMC', short: 'AMC',
-    line: 'Someone to call long after launch',
-    text: 'Bug fixes, updates, server monitoring, and on-site visits when needed.',
-    items: ['Annual maintenance contracts', 'Bug fixes and feature updates', 'Server and uptime monitoring', 'Performance optimisation', 'Security patches and backups', 'On-site support in Maharashtra'],
-  },
+/** Common problems, each linked to the service that deals with it. */
+export const problems = [
+  { slug: 'socket-cleaning', head: 'Good chips keep failing the first test', fix: 'Clean the socket contacts' },
+  { slug: 'contact-testing', head: 'Nobody knows which pin is bad', fix: 'Measure every pin' },
+  { slug: 'probes-and-sockets', head: 'Probe pins wear out too soon', fix: 'Use a harder tip alloy' },
+  { slug: 'thermal-testing', head: 'Parts pass here but fail in the field', fix: 'Test hot and cold' },
+  { slug: 'ssd-testing', head: 'Drives are tested one at a time', fix: 'Run up to 37 together' },
+  { slug: 'assembly-inspection', head: 'Defects are found by eye', fix: 'Add camera inspection' },
 ];
 
-export const artFor = (slug: string): ArtId => serviceCards.find((s) => s.slug === slug)?.art ?? 'web';
-
-export const quotes = [
-  { head: 'One ERP in place of four tools', text: 'Working demo in under 2 weeks. The ERP replaced 4 tools we were juggling. Our team uses it every single day.', who: 'Operations Head', org: 'Retail client, Nashik' },
-  { head: 'Store and admin live in 3 weeks', text: "Site and admin panel live in 3 weeks. Order tracking, inventory sync, all of it works. Best money we've spent on tech.", who: 'Founder', org: 'E-commerce client' },
-  { head: 'Live data from every site', text: 'The dashboard shows us live data across all our sites. Renewed the AMC straight away, no hesitation.', who: 'Director', org: 'Construction client' },
-];
-
+/** Manufacturers' published figures. Keep in step with lib/equipment.ts. */
 export const numbers = [
-  { value: 120, suffix: '+', label: 'projects delivered' },
-  { value: 98, suffix: '%', label: 'of AMC clients renew' },
-  { value: 14, suffix: ' days', label: 'from kickoff to a working demo' },
-  { value: 30, suffix: ' days', label: 'of free fixes and training after launch' },
+  { value: 150, suffix: '°C', label: 'top temperature for thermal testing, down to -55°C at the cold end' },
+  { value: 37, suffix: '', label: 'SSDs checked, updated or copied at once' },
+  { value: 1000, suffix: ' Hv', label: 'approximate tip hardness of our probe pins, against 480 for palladium alloy' },
+  { value: 1400, suffix: '', label: 'twelve-inch wafers held in one automated storage cabinet' },
 ];
 
 export const steps = [
-  { when: 'Day 1–3', name: 'Discovery', head: 'We understand your business', text: 'We start with a site visit or video call. We look at your workflows, your data, and what you need the software to do, then write it down and share it back with you.', out: ['Workflow map', 'Data source audit', 'Success metrics', 'Scope document'] },
-  { when: 'Day 4–7', name: 'Design', head: 'Clickable screens and a fixed price', text: 'We turn the notes into clickable screens and a fixed quote. You approve every screen before we start building. Changes at this stage cost nothing.', out: ['Clickable wireframes', 'Fixed-price quote', 'Tech stack decision', 'Timeline with milestones'] },
-  { when: 'Week 2 onward', name: 'Build', head: 'Working software, every Friday', text: "Development runs in weekly sprints. Every Friday you see what's been built. We connect Tally, POS, legacy SQL, and third-party APIs in this phase.", out: ['Weekly working demos', 'System integrations', 'QA and security testing', 'Staging environment'] },
-  { when: 'Launch + 30 days', name: 'Launch', head: 'Live, trained and supported', text: 'We go live, train your team on-site, and hand over full documentation. For the next 30 days we fix anything that comes up at no extra cost.', out: ['Production deployment', 'On-site team training', 'Full documentation', '30-day free support'] },
+  { when: 'First call', name: 'Problem', head: 'Tell us what is going wrong', text: 'High retest rate, slow changeover, a new package to qualify. We start there, not with a catalogue.', out: ['Package type and size', 'Volume per day', 'Current setup', 'What you want to improve'] },
+  { when: 'Shortlist', name: 'Options', head: 'Compare real choices', text: 'You get datasheets and a plain explanation of what each option does and does not do. If a demo or sample test is possible, we ask the manufacturer to arrange it.', out: ['Datasheets', 'Side-by-side comparison', 'Demo or sample test, where possible'] },
+  { when: 'Quote', name: 'Terms', head: 'See the full cost in writing', text: 'Price, delivery, duty and freight, installation, training and warranty, all written down before you commit.', out: ['Written quote', 'Delivery terms', 'Installation and training plan', 'Warranty terms'] },
+  { when: 'After delivery', name: 'Support', head: 'Keep one contact', text: 'Spares, repeat orders and questions come to us. We take them up with the manufacturer and follow through until you have an answer.', out: ['Spare parts', 'Repeat orders', 'Help with manufacturer queries'] },
 ];
 
 export const values = [
-  { head: 'Results over features', text: 'We care about whether the software helps your business, not how many features it has.' },
-  { head: 'No hidden costs', text: "Fixed quotes, weekly updates, no surprise invoices. You always know what's happening and what it costs." },
-  { head: 'Code that lasts', text: 'Clean, documented, and trainable. Your team can use and extend the system without calling us every time.' },
-  { head: 'Talk to the founders', text: "You deal with us directly. No account managers, no handoffs to someone who wasn't on the original call." },
-  { head: 'Everything in-house', text: "Design, frontend, backend, ML, and cloud. We don't subcontract. The team you meet is the team that builds it." },
-  { head: 'We come to you', text: 'For kickoffs, training, and go-live days, we show up in person across Maharashtra.' },
+  { head: 'Your problem first', text: 'We ask what is failing before we suggest a machine. Sometimes the answer is a cheaper part or a cleaning routine.' },
+  { head: 'No hidden costs', text: 'Duty, freight, installation and training are listed in the quote, so you can compare offers fairly.' },
+  { head: 'Honest about limits', text: 'Every machine has things it cannot do. We tell you those before you order, not after.' },
+  { head: 'Talk to the founders', text: 'You deal with us directly. No account managers and no handoffs.' },
+  { head: 'Clear about who makes it', text: 'Specialist manufacturers build the equipment. We supply it, and we say in writing who supports it.' },
+  { head: 'We come to you', text: 'We can visit your site in Maharashtra to see the test floor before recommending anything.' },
 ];
 
 export const promises = [
-  'Fixed price before development starts',
-  'Working demo within 14 days',
+  'A written quote before you commit',
+  'A datasheet for the item you are buying',
   'A co-founder on every call',
-  'On-site support in Maharashtra',
-  '30 days of free support after launch',
-  'Full documentation and training',
+  'Installation and warranty terms in writing',
+  'One contact for spares and repeat orders',
+  'Site visits in Maharashtra',
 ];
 
-export const connects = ['Tally', 'POS systems', 'Excel exports', 'Legacy SQL', 'Third-party APIs'];
+/** Software clients from the Apex Intelligence years. Shown on the homepage and About. */
+export const clients = [
+  { name: 'PNG Jewelers', work: 'Inventory and customer analytics system' },
+  { name: 'Giri Construction', work: 'Project tracking and resource management' },
+  { name: 'PhoneWale', work: 'E-commerce and retail management platform' },
+  { name: 'Cellular Care Centre', work: 'Service tracking and job management system' },
+  { name: 'DMart', work: 'Retail analytics and inventory reporting' },
+  { name: 'Ibis Hotels', work: 'Booking and operations management system' },
+];
 
-export const tech = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Flutter', 'PostgreSQL', 'MongoDB', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'TensorFlow', 'PyTorch', 'Power BI', 'Tableau', 'WordPress', 'WooCommerce'];
-
-export const industries = ['Retail and e-commerce', 'Construction and real estate', 'Hospitality', 'Healthcare', 'Manufacturing', 'Telecom'];
+/** Markets we are aiming for, not past clients. Do not add organisation names or emblems without written permission. */
+export const sectors = [
+  { icon: 'defence', name: 'Defence electronics', text: 'Hot and cold testing for parts that have to work in the field.' },
+  { icon: 'space', name: 'Space research', text: 'Temperature testing and pin-level checks before parts are built in.' },
+  { icon: 'nuclear', name: 'Nuclear research', text: 'Contact testing and lab instruments for electronics teams.' },
+  { icon: 'labs', name: 'Government labs', text: 'Test instruments, lab software and everyday supplies.' },
+] as const;

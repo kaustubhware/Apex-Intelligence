@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { serviceCards } from '@/lib/home';
+import { gear } from '@/lib/equipment';
 import { contact, siteConfig } from '@/lib/site';
 import { Logo } from './Header';
 
@@ -9,11 +9,11 @@ export default function Footer() {
       <div className="wrap foot-in">
         <div className="foot-brand">
           <Logo />
-          <p>Websites, ERP, ML, analytics and cloud, built in Nashik since {siteConfig.founded}.</p>
+          <p>Semiconductor test equipment, contact parts and lab tools, supplied across India from Nashik.</p>
         </div>
-        <nav aria-label="Services"><h2>Services</h2>{serviceCards.map(s => <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}</nav>
+        <nav aria-label="Services" className="foot-svc"><h2>Services</h2>{gear.map(g => <Link key={g.slug} href={`/services/${g.slug}`}>{g.name}</Link>)}</nav>
         <nav aria-label="Company"><h2>Company</h2>
-          <Link href="/about">About</Link><Link href="/process">How we work</Link><Link href="/products/case-studies">Case studies</Link><Link href="/products/tech-stack">Tech stack</Link><Link href="/insights/blog">Blog</Link><Link href="/insights/faq">FAQ</Link>
+          <Link href="/about">About</Link><Link href="/process">How we work</Link><Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link>
         </nav>
         <div><h2>Contact</h2>
           <a href={contact.phoneHref}>{contact.phoneDisplay}</a><a href={contact.emailHref}>{contact.email}</a><p>{contact.addressLines.join(', ')}</p>

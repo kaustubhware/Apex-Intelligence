@@ -169,7 +169,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           error:
-            'We could not send your message right now. Please call or WhatsApp us instead.',
+            'We could not send your message right now. Please use WhatsApp or call us instead.',
         },
         { status: 503 },
       );

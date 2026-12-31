@@ -1,24 +1,18 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FiChevronDown, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
-import { serviceCards } from '@/lib/home';
+import { gear } from '@/lib/equipment';
 
-interface Item { label: string; href: string; note: string }
+interface Item { label: string; href: string; note: string; photo: string }
 
 const menu: { label: string; href: string; items?: Item[] }[] = [
-  { label: 'Services', href: '/services', items: serviceCards.map(s => ({ label: s.name, href: `/services/${s.slug}`, note: s.line })) },
-  { label: 'Work', href: '/products', items: [
-    { label: 'Case studies', href: '/products/case-studies', note: 'Six projects and what changed' },
-    { label: 'Tech stack', href: '/products/tech-stack', note: 'What we build with, and why' },
-  ] },
+  { label: 'Services', href: '/services', items: gear.map(g => ({ label: g.name, href: `/services/${g.slug}`, note: g.line, photo: `/services/${g.slug}.jpg` })) },
   { label: 'How we work', href: '/process' },
   { label: 'About', href: '/about' },
-  { label: 'Insights', href: '/insights', items: [
-    { label: 'Blog', href: '/insights/blog', note: 'Notes on ERP, cloud and analytics' },
-    { label: 'FAQ', href: '/insights/faq', note: 'Costs, timelines and ownership' },
-  ] },
+  { label: 'FAQ', href: '/faq' },
 ];
 
 export function Logo() {
@@ -37,10 +31,15 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState<string | null>(null);
   const [dark, setDark] = useState(false);
+  /** Menu option whose photo is showing */
+  const [pick, setPick] = useState<string | null>(null);
+  /** Photos load only once the menu has been opened */
+  const [used, setUsed] = useState(false);
 
   const close = () => { setOpen(false); setDrop(null); };
   useEffect(() => setDark(document.documentElement.classList.contains('dark')), []);
-  useEffect(close, [path]);
+  useEffect(() => { close(); setPick(null); }, [path]);
+  useEffect(() => { if (drop) setUsed(true); }, [drop]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     window.addEventListener('keydown', esc);
@@ -55,6 +54,8 @@ export default function Header() {
   };
   const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? 'page' as const : undefined);
 
+  const shown = (items: Item[]) => pick ?? items.find(i => i.href === path)?.href ?? items[0].href;
+
   return (
     <header className="head">
       <div className="wrap head-in">
@@ -66,8 +67,18 @@ export default function Header() {
                 <Link href={m.href} aria-current={current(m.href)} onClick={close}>{m.label}</Link>
                 <button aria-label={`Show ${m.label} pages`} aria-expanded={drop === m.href} onClick={() => setDrop(v => (v === m.href ? null : m.href))}><FiChevronDown aria-hidden /></button>
               </span>
-              <div className={`drop-list${m.items.length < 4 ? ' slim' : ''}${drop === m.href ? ' on' : ''}`}>
-                {m.items.map(i => <Link key={i.href} href={i.href} onClick={close}><b>{i.label}</b><span>{i.note}</span></Link>)}
+              <div className={`drop-list${drop === m.href ? ' on' : ''}`}>
+                <div className="drop-links">
+                  {m.items.map(i => (
+                    <Link key={i.href} href={i.href} onClick={close} onMouseEnter={() => setPick(i.href)} onFocus={() => setPick(i.href)}>
+                      {used && <Image className="drop-thumb" src={i.photo} alt="" width={64} height={48} />}
+                      <b>{i.label}</b><span>{i.note}</span>
+                    </Link>
+                  ))}
+                </div>
+                <div className="drop-pic" aria-hidden>
+                  {used && m.items.map(i => <Image key={i.href} src={i.photo} alt="" fill sizes="300px" loading="eager" className={i.href === shown(m.items!) ? 'on' : ''} />)}
+                </div>
               </div>
             </div>
           ) : <Link key={m.href} href={m.href} aria-current={current(m.href)} onClick={close}>{m.label}</Link>)}

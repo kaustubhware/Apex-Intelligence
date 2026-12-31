@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { pageCount } from '@/components/BlogList';
-import { services } from '@/lib/services';
+import { gear } from '@/lib/equipment';
 import { routes, siteConfig } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,19 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Derived from the same data that renders the pages, so a new service
   // is in the sitemap the moment it exists.
-  const serviceRoutes = services.map((service) => ({
-    url: `${siteConfig.url}/services/${service.slug}`,
+  const serviceRoutes = gear.map((g) => ({
+    url: `${siteConfig.url}/services/${g.slug}`,
     lastModified,
     changeFrequency: 'monthly' as const,
-    priority: 0.85,
+    priority: 0.8,
   }));
 
-  const blogRoutes = Array.from({ length: pageCount - 1 }, (_, i) => ({
-    url: `${siteConfig.url}/insights/blog/page/${i + 2}`,
-    lastModified,
-    changeFrequency: 'weekly' as const,
-    priority: 0.5,
-  }));
-
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes];
 }

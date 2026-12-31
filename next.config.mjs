@@ -4,6 +4,17 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
 
+  // Addresses from the earlier software site, so old links do not break.
+  async redirects() {
+    const old = ['web-development', 'enterprise-apps', 'erp-systems', 'machine-learning', 'data-analytics', 'cloud-devops', 'maintenance-amc'];
+    return [
+      { source: '/:path*', has: [{ type: 'host', value: 'www.skyvolttechnologies.com' }], destination: 'https://skyvolttechnologies.com/:path*', permanent: true },
+      { source: `/services/:slug(${old.join('|')})`, destination: '/services', permanent: false },
+      { source: '/products/:path*', destination: '/services', permanent: false },
+      { source: '/insights/:path*', destination: '/faq', permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       {

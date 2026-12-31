@@ -5,6 +5,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { JsonLd } from '@/components/Blocks';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { gear } from '@/lib/equipment';
 import { siteConfig, contact } from '@/lib/site';
 
 import './globals.css';
@@ -25,7 +26,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Web, ERP & ML Development — Nashik`,
+    default: `${siteConfig.name} | Semiconductor Test Equipment in India`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -35,14 +36,14 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   keywords: [
-    'web development Nashik',
-    'ERP development India',
-    'machine learning company Nashik',
-    'custom software development',
-    'data analytics dashboards',
-    'cloud and DevOps services',
-    'AMC software support',
-    'ecommerce website development',
+    'semiconductor test equipment India',
+    'thermal test system',
+    'probe pins and test sockets',
+    'test socket cleaning',
+    'contact resistance testing',
+    'SSD test station',
+    'chip inspection machines',
+    'cleanroom supplies India',
   ],
   alternates: { canonical: '/' },
   openGraph: {
@@ -50,20 +51,20 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Web, ERP & ML Development — Nashik`,
+    title: `${siteConfig.name} | Semiconductor Test Equipment in India`,
     description: siteConfig.description,
     images: [
       {
         url: '/opengraph-image.svg',
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — software studio in Nashik`,
+        alt: `${siteConfig.name} — semiconductor test equipment in India`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} | Web, ERP & ML Development — Nashik`,
+    title: `${siteConfig.name} | Semiconductor Test Equipment in India`,
     description: siteConfig.description,
     images: ['/opengraph-image.svg'],
   },
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
 /** Organisation schema, so search engines get the NAP details verbatim. */
 const organisationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Organization',
   name: siteConfig.name,
   url: siteConfig.url,
   description: siteConfig.description,
@@ -100,14 +101,7 @@ const organisationSchema = {
     addressCountry: 'IN',
   },
   areaServed: 'IN',
-  serviceType: [
-    'Web Development',
-    'ERP Systems',
-    'Machine Learning',
-    'Data Analytics',
-    'Cloud & DevOps',
-    'Software Maintenance',
-  ],
+  knowsAbout: gear.map((g) => g.name),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

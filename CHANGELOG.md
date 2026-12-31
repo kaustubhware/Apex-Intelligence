@@ -18,11 +18,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **All site colours are in `app/colors.css`.** Layout styles are in
   `app/globals.css`. Email colours are in `lib/email-templates.ts` and the
   icon and share image are in `public/`, because those cannot read CSS.
-- Homepage, menu and overview wording is in `lib/home.ts`.
-- `/products` lists the unnamed case studies from `lib/work.ts`. Client names
-  are no longer shown anywhere.
+- The site now covers semiconductor test equipment only. The nine services are in
+  `lib/equipment.ts`, other wording is in `lib/home.ts` and `lib/faq.ts`.
+- Removed the software services, case studies, tech stack and blog. Their old
+  addresses redirect to `/services` or `/faq` (see `next.config.mjs`).
 - The site opens in the light theme until a visitor picks dark.
-- The blog shows six articles a page.
+- The contact form can also send the enquiry on WhatsApp.
+- Past software clients and target sectors are listed on the homepage and About
+  (`clients` and `sectors` in `lib/home.ts`).
 
 ### Removed
 - three.js scenes, Font Awesome, stock photos, and the old `styles/` and

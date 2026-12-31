@@ -4,8 +4,8 @@
 > and components described here. Colours are now in `app/colors.css`. See the 3.0.0
 > entry in [CHANGELOG.md](CHANGELOG.md).
 
-Marketing site for Skyvolt — a web, ERP, ML, analytics and cloud
-development studio in Nashik, India.
+Website for Skyvolt, supplying semiconductor test equipment, contact parts and lab
+tools in India. Services are edited in `lib/equipment.ts`.
 
 Built with **Next.js 14 (App Router)**, TypeScript and **three.js**. Every
 page is statically prerendered; the only server-rendered endpoint is the
@@ -38,14 +38,9 @@ Node **18.17+** is required (see `engines` in `package.json`).
 | `/`            | `app/(home)/page.tsx`          | Static    |
 | `/about`       | `app/(site)/about/page.tsx`    | Static    |
 | `/services`    | `app/(site)/services/page.tsx` | Static    |
-| `/services/[slug]` | `app/(site)/services/[slug]/page.tsx` | SSG × 7 |
-| `/products`    | `app/(site)/products/page.tsx` | Static    |
-| `/products/case-studies` | `app/(site)/products/case-studies/page.tsx` | Static |
-| `/products/tech-stack` | `app/(site)/products/tech-stack/page.tsx` | Static |
+| `/services/[slug]` | `app/(site)/services/[slug]/page.tsx` | SSG × 9 |
 | `/process`     | `app/(site)/process/page.tsx`  | Static    |
-| `/insights`    | `app/(site)/insights/page.tsx` | Static    |
-| `/insights/blog` | `app/(site)/insights/blog/page.tsx` | Static |
-| `/insights/faq` | `app/(site)/insights/faq/page.tsx` | Static |
+| `/faq`         | `app/(site)/faq/page.tsx`      | Static    |
 | `/contact`     | `app/(site)/contact/page.tsx`  | Static    |
 | 404            | `app/not-found.tsx`            | Static    |
 | `/api/contact` | `app/api/contact/route.ts`     | Dynamic   |
