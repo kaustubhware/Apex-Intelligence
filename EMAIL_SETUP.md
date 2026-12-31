@@ -1,6 +1,6 @@
 # Contact form — email setup
 
-Enquiries from `/contact` are emailed to **info@apexintelligence.in**.
+Enquiries from `/contact` are emailed to **info@skyvolttechnologies.com**.
 
 The code is finished and tested. All that is left is giving it the
 mailbox credentials, which takes about five minutes.
@@ -9,7 +9,7 @@ mailbox credentials, which takes about five minutes.
 
 ## What happens on every submission
 
-1. **You get a notification** at `info@apexintelligence.in` with the
+1. **You get a notification** at `info@skyvolttechnologies.com` with the
    name, email, phone, subject and message. **Reply-To is set to the
    enquirer**, so hitting reply in Gmail or Outlook goes straight to
    them — no copying addresses.
@@ -23,20 +23,24 @@ instead. The form never claims success when nothing was delivered.
 
 ## Setup — Hostinger SMTP
 
-`info@apexintelligence.in` is hosted on Hostinger (mail.hostinger.com),
-so mail is sent through that mailbox directly. No third-party service,
+> **Do this first:** create the `info@skyvolttechnologies.com` mailbox and point
+> the domain's DNS at the mail provider. The settings below assume Hostinger; for
+> another provider, change the host and port (see the table further down).
+
+With `info@skyvolttechnologies.com` hosted on Hostinger (mail.hostinger.com),
+mail is sent through that mailbox directly. No third-party service,
 no signup, and **no app password** — Hostinger accepts the normal
 mailbox password.
 
 ### 1. These are your settings
 
 ```bash
-CONTACT_TO=info@apexintelligence.in
+CONTACT_TO=info@skyvolttechnologies.com
 SMTP_HOST=smtp.hostinger.com
 SMTP_PORT=465
-SMTP_USER=info@apexintelligence.in
+SMTP_USER=info@skyvolttechnologies.com
 SMTP_PASS=<your mailbox password>
-CONTACT_FROM="Skyvolt Website <info@apexintelligence.in>"
+CONTACT_FROM="Skyvolt Website <info@skyvolttechnologies.com>"
 ```
 
 Port 465 uses implicit SSL, which is what Hostinger recommends. If it is
@@ -47,7 +51,7 @@ picks the right mode from the port number automatically.
 
 It is the password you use at <https://mail.hostinger.com>. If you do not
 know it, reset it in **hPanel → Emails → Email Accounts →** the three
-dots beside `info@apexintelligence.in` **→ Change password**.
+dots beside `info@skyvolttechnologies.com` **→ Change password**.
 
 ### 3. Local development
 
@@ -73,7 +77,7 @@ If the mailbox ever moves, only the first two lines change:
 | Microsoft 365 | `smtp.office365.com` | 587 | **Yes** |
 | Zoho Mail | `smtp.zoho.in` | 587 | No |
 | GoDaddy | `smtpout.secureserver.net` | 587 | No |
-| cPanel / shared | `mail.apexintelligence.in` | 465 | No |
+| cPanel / shared | `mail.skyvolttechnologies.com` | 465 | No |
 
 ### 4. Production (Vercel)
 
@@ -83,7 +87,7 @@ Project → Settings → Environment Variables. Add the same six, select
 ### 5. Check it worked
 
 ```bash
-curl https://apexintelligence.in/api/contact
+curl https://skyvolttechnologies.com/api/contact
 ```
 
 ```json
@@ -99,13 +103,13 @@ and confirm both emails arrive.
 ## Alternative — Resend
 
 Better deliverability once volume grows; free for 3,000 emails a month.
-Requires verifying `apexintelligence.in` at
+Requires verifying `skyvolttechnologies.com` at
 <https://resend.com/domains> by adding DNS records.
 
 ```bash
-CONTACT_TO=info@apexintelligence.in
+CONTACT_TO=info@skyvolttechnologies.com
 RESEND_API_KEY=re_xxxxxxxxxxxx
-CONTACT_FROM="Skyvolt Website <website@apexintelligence.in>"
+CONTACT_FROM="Skyvolt Website <website@skyvolttechnologies.com>"
 ```
 
 No code change — the route picks it up automatically.

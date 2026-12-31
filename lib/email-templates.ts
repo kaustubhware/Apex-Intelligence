@@ -2,7 +2,7 @@
  * Email bodies for the contact form.
  *
  * Two messages go out per enquiry:
- *   1. the notification to info@apexintelligence.in
+ *   1. the notification to info@skyvolttechnologies.com
  *   2. an acknowledgement to whoever submitted the form
  *
  * Both are built as HTML with a plain-text alternative, because a fair
@@ -55,7 +55,7 @@ function row(label: string, value: string, href?: string): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* 1. Notification to info@apexintelligence.in                         */
+/* 1. Notification to info@skyvolttechnologies.com                         */
 /* ------------------------------------------------------------------ */
 
 export function notificationSubject(payload: ContactPayload): string {

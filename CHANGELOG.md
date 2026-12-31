@@ -11,7 +11,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 - Renamed from Apex Intelligence to **Skyvolt**, with a new bolt logo. The web
-  address and mailbox stay on `apexintelligence.in` until a new domain is set up.
+  address and mailbox are now `skyvolttechnologies.com`. Its DNS and mailbox must
+  be set up before this goes live (see `EMAIL_SETUP.md`).
 - New visual design on every page. Addresses, metadata, structured data, the
   contact form's checks and email delivery are unchanged.
 - **All site colours are in `app/colors.css`.** Layout styles are in

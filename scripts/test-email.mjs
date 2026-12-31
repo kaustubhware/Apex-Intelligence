@@ -60,7 +60,7 @@ if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
 
 if (SMTP_PASS.includes('PASTE_YOUR')) {
   console.error('  ✗ SMTP_PASS is still the placeholder.');
-  console.error('    Replace it with the info@apexintelligence.in mailbox password.\n');
+  console.error('    Replace it with the info@skyvolttechnologies.com mailbox password.\n');
   process.exit(1);
 }
 
@@ -102,7 +102,7 @@ if (process.argv.includes('--send')) {
       subject: 'Test — contact form is working',
       text:
         'This is a test from scripts/test-email.mjs.\n\n' +
-        'If you are reading it in the info@apexintelligence.in inbox, the\n' +
+        'If you are reading it in the info@skyvolttechnologies.com inbox, the\n' +
         'website contact form is correctly configured and enquiries will\n' +
         'arrive here.',
     });

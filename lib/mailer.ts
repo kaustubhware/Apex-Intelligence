@@ -2,7 +2,7 @@
  * Enquiry delivery.
  *
  * Sends two messages per submission:
- *   1. a notification to CONTACT_TO (info@apexintelligence.in)
+ *   1. a notification to CONTACT_TO (info@skyvolttechnologies.com)
  *   2. an acknowledgement to whoever filled in the form
  *
  * Three transports, tried in order of what is configured:

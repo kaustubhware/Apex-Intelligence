@@ -131,7 +131,7 @@ touched by them.
 
 ## Contact form
 
-Enquiries are emailed to **info@apexintelligence.in**. Every submission
+Enquiries are emailed to **info@skyvolttechnologies.com**. Every submission
 sends two messages: a notification to you with **Reply-To set to the
 enquirer** — so hitting reply in Gmail reaches them directly — and an
 acknowledgement to them confirming it arrived.
@@ -154,18 +154,18 @@ to call instead. It never reports success without delivering.
 
 ```bash
 # .env.local — every option is documented in .env.example
-CONTACT_TO=info@apexintelligence.in
+CONTACT_TO=info@skyvolttechnologies.com
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=info@apexintelligence.in
+SMTP_USER=info@skyvolttechnologies.com
 SMTP_PASS=your-app-password
-NEXT_PUBLIC_SITE_URL=https://apexintelligence.in
+NEXT_PUBLIC_SITE_URL=https://skyvolttechnologies.com
 ```
 
 Check what is live at any time:
 
 ```bash
-curl https://apexintelligence.in/api/contact
+curl https://skyvolttechnologies.com/api/contact
 # { "ok": true, "channel": "smtp", "configured": true }
 ```
 

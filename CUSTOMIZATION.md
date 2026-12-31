@@ -18,8 +18,8 @@ export const contact = {
   phoneHref: 'tel:+919145310264',
   whatsappNumber: '919145310264',
   whatsappHref: 'https://wa.me/919145310264',
-  email: 'info@apexintelligence.in',
-  emailHref: 'mailto:info@apexintelligence.in',
+  email: 'info@skyvolttechnologies.com',
+  emailHref: 'mailto:info@skyvolttechnologies.com',
   addressLines: ['G-square Jatra Hotel', 'Nashik, Maharashtra'],
   …
 };

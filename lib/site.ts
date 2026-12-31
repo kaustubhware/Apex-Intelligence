@@ -19,7 +19,7 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
-      : 'https://apexintelligence.in'),
+      : 'https://skyvolttechnologies.com'),
   description:
     'Skyvolt builds websites, ERP systems, and ML solutions for businesses in Nashik and across India. Fixed quotes, fast delivery, real support.',
   locale: 'en_IN',
@@ -31,8 +31,8 @@ export const contact = {
   phoneHref: 'tel:+919145310264',
   whatsappNumber: '919145310264',
   whatsappHref: 'https://wa.me/919145310264',
-  email: 'info@apexintelligence.in',
-  emailHref: 'mailto:info@apexintelligence.in',
+  email: 'info@skyvolttechnologies.com',
+  emailHref: 'mailto:info@skyvolttechnologies.com',
   addressLines: ['G-square Jatra Hotel', 'Nashik, Maharashtra'],
   city: 'Nashik',
   region: 'Maharashtra',

@@ -38,16 +38,16 @@ Optional — the site builds and runs without any of these.
 
 | Variable               | Purpose                                                | Example                          |
 | ---------------------- | ------------------------------------------------------ | -------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical host for metadata, OG tags and the sitemap    | `https://apexintelligence.in`    |
+| `NEXT_PUBLIC_SITE_URL` | Canonical host for metadata, OG tags and the sitemap    | `https://skyvolttechnologies.com`    |
 | `CONTACT_WEBHOOK_URL`  | Where `/api/contact` forwards enquiries                 | `https://hooks.example.com/…`    |
 
 Without `NEXT_PUBLIC_SITE_URL` the site falls back to `VERCEL_URL`, then to
-`https://apexintelligence.in`. **Set it once you have the real domain** —
+`https://skyvolttechnologies.com`. **Set it once you have the real domain** —
 canonical URLs and the sitemap depend on it.
 
 ### 4. Custom domain
 
-Project → Settings → Domains → add `apexintelligence.in`, then follow the DNS
+Project → Settings → Domains → add `skyvolttechnologies.com`, then follow the DNS
 instructions. Set `NEXT_PUBLIC_SITE_URL` to the same value and redeploy so
 metadata matches.
 
@@ -99,8 +99,8 @@ Replace the body of `deliver()` in `app/api/contact/route.ts`:
 async function deliver(payload: ContactPayload): Promise<void> {
   const { Resend } = await import('resend');
   await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: 'site@apexintelligence.in',
-    to: 'info@apexintelligence.in',
+    from: 'site@skyvolttechnologies.com',
+    to: 'info@skyvolttechnologies.com',
     replyTo: payload.email,
     subject: `Website enquiry — ${payload.subject}`,
     text: payload.message,

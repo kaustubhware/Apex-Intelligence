@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
  * Enquiry intake.
  *
  * Validates, screens for bots, rate-limits, then hands off to
- * lib/mailer.ts which emails info@apexintelligence.in and sends the
+ * lib/mailer.ts which emails info@skyvolttechnologies.com and sends the
  * enquirer an acknowledgement.
  */
 
